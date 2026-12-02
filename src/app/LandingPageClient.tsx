@@ -1,22 +1,30 @@
 "use client";
 
 import React, { useState } from "react";
-
+ 
 export default function LandingPageClient() {
   const [modalOpen, setModalOpen] = useState(false);
   const [offreSelectionnee, setOffreSelectionnee] = useState("Offre Promo 19 €/mois");
-  const [activeTab, setActiveTab] = useState<"client" | "admin" | "bilan" | "reglages">("client");
-  const [panierMoyen, setPanierMoyen] = useState(40);
-  const [articlesSauves, setArticlesSauves] = useState(4);
+  const [activeTab, setActiveTab] = useState<"client" | "admin" | "bilan" | "reglages" | "bloques">("client");
+  const [panierMoyen, setPanierMoyen] = useState(30);
+  const [articlesSauves, setArticlesSauves] = useState(2);
   const [faqOuverte, setFaqOuverte] = useState<number | null>(null);
   const [forfaitMensuel, setForfaitMensuel] = useState<number>(19);
 
   // États du formulaire de la modale
-  const [nomBoutique, setNomBoutique] = useState("");
-  const [villeBoutique, setVilleBoutique] = useState("");
-  const [telephonePro, setTelephonePro] = useState("");
-  const [envoiEnCours, setEnvoiEnCours] = useState(false);
-  const [demandeEnvoyee, setDemandeEnvoyee] = useState(false);
+    const [nomBoutique, setNomBoutique] = useState("");
+    const [villeBoutique, setVilleBoutique] = useState("");
+    const [emailPro, setEmailPro] = useState("");
+    const [telephonePro, setTelephonePro] = useState("");
+    const [envoiEnCours, setEnvoiEnCours] = useState(false);
+    const [demandeEnvoyee, setDemandeEnvoyee] = useState(false);
+    const [infosCreees, setInfosCreees] = useState<{
+      slug: string;
+      urlVitrine: string;
+      urlAdmin: string;
+      urlAffiche: string;
+      codeAdmin: string;
+    } | null>(null);
 
   const caAdditionnel = articlesSauves * panierMoyen;
   const gainNetAbonnement = caAdditionnel - forfaitMensuel;
@@ -27,8 +35,18 @@ export default function LandingPageClient() {
     setModalOpen(true);
   };
 
-  const soumettreInscription = async (e: React.FormEvent) => {
+const soumettreInscription = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Nettoyage des espaces, points et tirets
+    const telNettoye = telephonePro.replace(/[\s.-]/g, "");
+    const regexMobileFr = /^0[67]\d{8}$/;
+
+    if (!regexMobileFr.test(telNettoye)) {
+      alert("Merci d'indiquer un numéro de mobile valide commençant par 06 ou 07 (10 chiffres) pour recevoir les réservations par SMS/WhatsApp.");
+      return;
+    }
+
     setEnvoiEnCours(true);
 
     try {
@@ -38,17 +56,21 @@ export default function LandingPageClient() {
         body: JSON.stringify({
           nomBoutique,
           ville: villeBoutique,
-          telephone: telephonePro,
+          email: emailPro,
+          telephone: telNettoye,
           offreChoisie: offreSelectionnee,
         }),
       });
+      // ... reste de la fonction inchangé
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Erreur lors de l'envoi");
+      if (!res.ok) throw new Error(data.error || "Erreur lors de la création");
 
+      setInfosCreees(data);
       setDemandeEnvoyee(true);
       setNomBoutique("");
       setVilleBoutique("");
+      setEmailPro("");
       setTelephonePro("");
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Erreur de connexion";
@@ -61,23 +83,28 @@ export default function LandingPageClient() {
   const ongletsData = {
     client: {
       src: "/screenshots/vitrine-cliente.png",
-      alt: "Interface client Mazette boutique - Vitrine connectée 24/7",
+      alt: "Interface client boutique - Vitrine connectée 24/7",
       legend: "Ce que voient les passants et vos abonnés Instagram",
     },
     admin: {
-      src: "/screenshots/mode-vendeuse.png",
-      alt: "Interface administration commerçante - Mode Vendeuse en direct",
-      legend: "Votre tableau de bord mobile : ajout express en 15 secondes",
+      src: "/screenshots/mode-responsable.png",
+      alt: "Interface administration commerçante - Mode Responsable en direct",
+      legend: "Votre tableau de bord : ajout express en 10 secondes",
     },
     bilan: {
       src: "/screenshots/bilan-soir.png",
-      alt: "Modale bilan du soir - Remise en rayon des pièces expirées",
+      alt: "Bilan du soir - Remise en rayon des pièces expirées",
       legend: "Clôture de journée : remise en vitrine des réservations non retirées",
     },
     reglages: {
       src: "/screenshots/reglages.png",
-      alt: "Réglages de la boutique - Configuration des fermetures, horaires et réservations",
-      legend: "Paramètres sur-mesure : horaires limites, jours de fermeture et mode congés",
+      alt: "Réglages - Configuration des fermetures, horaires et réservations",
+      legend: "Paramètres sur-mesure : annonce vitrine, réservations simultanées, blocage des numéros, horaires limites, jours de fermeture et mode congés",
+    },
+    bloques: {
+      src: "/screenshots/telephones-bloques.png",
+      alt: "Bloqués - Liste des téléphones bloqués pour non présentation en magasin",
+      legend: "Les numéros bloqués peuvent être débloqués à tout moment",
     },
   };
 
@@ -92,7 +119,7 @@ export default function LandingPageClient() {
     },
     {
       q: "Que se passe-t-il si le client ne vient pas chercher la pièce ?",
-      a: "Chaque réservation comporte une heure limite (ex. le lendemain à 14h ou à la fermeture en fonction du paramétrage). Dès l'échéance dépassée, la modale de Bilan du soir vous permet de remettre toutes les pièces en vitrine en un seul clic.",
+      a: "Chaque réservation comporte une heure limite (ex. le lendemain à 14h ou à la fermeture en fonction du paramétrage). Dès l'échéance dépassée, la modale de Bilan du soir vous permet de remettre toutes les pièces en vitrine en un seul clic. De plus, vous pouvez bloquer les clients qui ne respectent pas les délais (le nombre de no-show est paramétrable par vos soins).",
     },
     {
       q: "Comment fonctionne l'offre promo à 19 €/mois ?",
@@ -190,10 +217,10 @@ export default function LandingPageClient() {
               Démarrer mon mois d'essai gratuit →
             </button>
             <a
-              href="/mazette"
+              href="/boutique_demo"
               className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 font-bold text-xs sm:text-sm transition"
             >
-              Voir une vitrine en direct ↗
+              Voir une vitrine de démo ↗
             </a>
           </div>
 
@@ -202,7 +229,7 @@ export default function LandingPageClient() {
           </p>
         </section>
 
-        {/* DÉMONSTRATEUR AVEC LES 4 CAPTURES D'ÉCRAN */}
+        {/* DÉMONSTRATEUR AVEC LES 5 CAPTURES D'ÉCRAN */}
         <section id="demo" aria-labelledby="demo-heading" className="max-w-5xl mx-auto px-4 py-10">
           <div className="text-center mb-8">
             <span className="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
@@ -212,11 +239,11 @@ export default function LandingPageClient() {
               Découvrez l'interface en situation réelle
             </h2>
             <p className="text-zinc-400 text-xs sm:text-sm mt-1">
-              Cliquez sur les onglets pour explorer les 4 écrans réels de l'application mobile.
+              Cliquez sur les onglets pour explorer les écrans réels de l'application mobile.
             </p>
           </div>
 
-          {/* LES 4 ONGLETS ACCESSIBLES */}
+          {/* LES 5 ONGLETS ACCESSIBLES */}
           <div className="flex flex-wrap justify-center gap-2.5 mb-8" role="tablist" aria-label="Écrans de démonstration">
             <button
               role="tab"
@@ -240,7 +267,7 @@ export default function LandingPageClient() {
                   : "bg-zinc-900/90 text-zinc-400 hover:text-white border border-white/5"
               }`}
             >
-              <span aria-hidden="true">⚡</span> 2. Mode vendeuse en direct
+              <span aria-hidden="true">⚡</span> 2. Mode Responsable
             </button>
             <button
               role="tab"
@@ -252,7 +279,7 @@ export default function LandingPageClient() {
                   : "bg-zinc-900/90 text-zinc-400 hover:text-white border border-white/5"
               }`}
             >
-              <span aria-hidden="true">🌙</span> 3. Bilan & remise en rayon
+              <span aria-hidden="true">🌙</span> 3. Bilan du soir
             </button>
             <button
               role="tab"
@@ -264,12 +291,29 @@ export default function LandingPageClient() {
                   : "bg-zinc-900/90 text-zinc-400 hover:text-white border border-white/5"
               }`}
             >
-              <span aria-hidden="true">⚙️</span> 4. Paramètres & Réglages
+              <span aria-hidden="true">⚙️</span> 4. Réglages
+            </button>
+            <button
+              role="tab"
+              aria-selected={activeTab === "bloques"}
+              onClick={() => setActiveTab("bloques")}
+              className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-2 ${
+                activeTab === "bloques"
+                  ? "bg-amber-400 text-zinc-950 shadow-lg shadow-amber-400/20 font-black"
+                  : "bg-zinc-900/90 text-zinc-400 hover:text-white border border-white/5"
+              }`}
+            >
+              <span aria-hidden="true">🚫</span> 5. Numéros bloqués
             </button>
           </div>
 
           {/* CHÂSSIS SMARTPHONE */}
           <div className="relative max-w-[340px] sm:max-w-[380px] mx-auto">
+            {/* Légende descriptive placée AU-DESSUS du smartphone */}
+            <p className="text-center text-xs sm:text-sm text-zinc-300/90 mb-4 font-semibold">
+              {ongletsData[activeTab].legend}
+            </p>
+
             <div
               className="absolute inset-0 bg-gradient-to-t from-amber-500/20 via-orange-500/10 to-transparent blur-3xl rounded-[50px] pointer-events-none"
               aria-hidden="true"
@@ -287,8 +331,6 @@ export default function LandingPageClient() {
                 />
               </div>
             </div>
-
-            <p className="text-center text-xs text-zinc-400 mt-4 font-medium">{ongletsData[activeTab].legend}</p>
           </div>
         </section>
 
@@ -308,12 +350,12 @@ export default function LandingPageClient() {
 
             <article className="bg-gradient-to-b from-amber-500/10 to-transparent border border-amber-500/20 rounded-3xl p-6 backdrop-blur-md">
               <span className="text-3xl mb-4 block" aria-hidden="true">
-                🔒
+                🔓
               </span>
-              <h3 className="text-base font-bold text-amber-300 mb-2">Bloqué sans carte bancaire</h3>
+              <h3 className="text-base font-bold text-amber-300 mb-2">Pas de carte bancaire</h3>
               <p className="text-xs text-zinc-300 leading-relaxed">
                 Zéro abandon au checkout. Les clients réservent avec leur prénom et leur numéro de mobile. Ils
-                essayent et règlent en magasin sur votre terminal habituel.
+                essayent ou viennent voir l'article et règlent en magasin sur votre terminal habituel.
               </p>
             </article>
 
@@ -396,9 +438,9 @@ export default function LandingPageClient() {
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-bold">
                     <label htmlFor="slider-pieces" className="text-zinc-300">
-                      Articles sauvés hors ouverture / mois
+                      Articles sauvé(s) hors ouverture / mois
                     </label>
-                    <span className="text-amber-400 text-sm font-black">{articlesSauves} pièces</span>
+                    <span className="text-amber-400 text-sm font-black">{articlesSauves} pièce(s)</span>
                   </div>
                   <input
                     id="slider-pieces"
@@ -500,7 +542,7 @@ export default function LandingPageClient() {
                 <ul className="text-xs text-zinc-300 space-y-2.5 pt-2">
                   <li>✓ Vitrine connectée 24h/24 sans limite d'articles</li>
                   <li>✓ QR code vitrine prêt à imprimer</li>
-                  <li>✓ Mode vendeuse express & Clôture du soir</li>
+                  <li>✓ Mode Responsable express & Clôture du soir</li>
                   <li>✓ Alertes Mail, SMS & WhatsApp incluses</li>
                   <li>✓ Support client dédié</li>
                   <li>✓ Tarif bloqué à 19 € pour toujours</li>
@@ -534,7 +576,7 @@ export default function LandingPageClient() {
                 <ul className="text-xs text-zinc-400 space-y-2.5 pt-2">
                   <li>✓ Vitrine connectée 24h/24 sans limite d'articles</li>
                   <li>✓ QR code vitrine prêt à imprimer</li>
-                  <li>✓ Mode vendeuse express & Clôture du soir</li>
+                  <li>✓ Mode Responsable express & Clôture du soir</li>
                   <li>✓ Alertes Mail, SMS & WhatsApp incluses</li>
                   <li>✓ Support client dédié</li>
                 </ul>
@@ -604,9 +646,8 @@ export default function LandingPageClient() {
               centre-ville.
             </p>
           </div>
-
           <div className="flex flex-wrap justify-center sm:justify-end gap-4 text-zinc-400">
-            <a href="/mazette" className="hover:text-amber-400 transition">
+            <a href="/boutique_demo" className="hover:text-amber-400 transition">
               Vitrine démo
             </a>
             <a href="#tarifs" className="hover:text-white transition">
@@ -623,7 +664,7 @@ export default function LandingPageClient() {
         <p className="text-center sm:text-left text-zinc-600 mt-6">© 2026 VitrineFlash. Tous droits réservés.</p>
       </footer>
 
-      {/* MODALE D'INSCRIPTION BRANCHÉE SUR L'API */}
+{/* MODALE D'INSCRIPTION BRANCHÉE SUR L'API */}
       {modalOpen && (
         <div
           role="dialog"
@@ -648,24 +689,35 @@ export default function LandingPageClient() {
               </button>
             </div>
 
-            {demandeEnvoyee ? (
+            {demandeEnvoyee && infosCreees ? (
               <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 text-center space-y-3">
-                <p className="text-emerald-300 font-bold text-sm">✨ Demande bien reçue !</p>
+                <p className="text-emerald-300 font-bold text-sm">✨ Votre vitrine et votre QR code sont prêts !</p>
                 <p className="text-xs text-zinc-300 leading-relaxed">
-                  Nous créons votre vitrine connectée et votre affiche QR code. Nous vous recontactons sous 24h.
+                  Nous venons d'envoyer votre QR code, votre affiche A4 et votre code secret (
+                  <strong className="text-white">{infosCreees.codeAdmin}</strong>) sur votre boîte e-mail.
                 </p>
-                <button
-                  onClick={() => setModalOpen(false)}
-                  className="w-full py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs rounded-xl cursor-pointer"
-                >
-                  Fermer
-                </button>
+                <div className="flex flex-col gap-2 pt-1">
+                  <a
+                    href={`/${infosCreees.slug}/affiche`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs rounded-xl transition"
+                  >
+                    🖨️ Ouvrir mon affiche QR Code
+                  </a>
+                  <a
+                    href={`/${infosCreees.slug}/admin`}
+                    className="w-full py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs rounded-xl transition"
+                  >
+                    ⚡ Accéder à mon espace Responsable
+                  </a>
+                </div>
               </div>
             ) : (
               <>
                 <p className="text-xs text-zinc-400">
-                  Recevez votre lien vitrine et votre affiche QR code prête à poser sous 24h. Aucune carte bancaire
-                  requise.
+                  Recevez immédiatement votre lien vitrine et votre affiche QR code prête à poser par e-mail. Aucune
+                  carte bancaire requise.
                 </p>
 
                 <form onSubmit={soumettreInscription} className="space-y-3">
@@ -699,6 +751,21 @@ export default function LandingPageClient() {
                   </div>
 
                   <div>
+                    <label htmlFor="input-email" className="sr-only">
+                      E-mail professionnel
+                    </label>
+                    <input
+                      id="input-email"
+                      type="email"
+                      required
+                      value={emailPro}
+                      onChange={(e) => setEmailPro(e.target.value)}
+                      placeholder="Votre e-mail (pour recevoir votre QR code)"
+                      className="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-400"
+                    />
+                  </div>
+
+                  <div>
                     <label htmlFor="input-tel" className="sr-only">
                       Téléphone mobile professionnel
                     </label>
@@ -718,7 +785,7 @@ export default function LandingPageClient() {
                     disabled={envoiEnCours}
                     className="w-full py-3.5 bg-gradient-to-r from-amber-400 to-orange-500 text-black font-extrabold text-xs rounded-xl shadow-lg transition active:scale-95 cursor-pointer mt-2 disabled:opacity-50"
                   >
-                    {envoiEnCours ? "Envoi en cours..." : "Activer mon mois d'essai gratuit"}
+                    {envoiEnCours ? "Création de votre vitrine..." : "Activer mon mois d'essai gratuit"}
                   </button>
                 </form>
               </>

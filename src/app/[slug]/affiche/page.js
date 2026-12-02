@@ -88,7 +88,7 @@ function ContenuAffiche() {
                 1. SCANNEZ
               </span>
               <p className="text-xs text-stone-600 mt-1">
-                Découvrez les tailles et les prix de la vitrine.
+                Découvrez les articles et les prix de la vitrine.
               </p>
             </div>
             <div>
@@ -96,7 +96,7 @@ function ContenuAffiche() {
                 2. BLOQUEZ
               </span>
               <p className="text-xs text-stone-600 mt-1">
-                Réservez la pièce gratuitement par SMS en 1 clic.
+                Réservez l'article gratuitement par SMS/Whatsapp en 1 clic.
               </p>
             </div>
             <div>
@@ -104,7 +104,7 @@ function ContenuAffiche() {
                 3. RETIREZ/ESSAYEZ
               </span>
               <p className="text-xs text-stone-600 mt-1">
-                Elle vous attend, mise de côté chez <strong>{boutique.nom}</strong> !
+                Il vous attend, mise de côté chez <strong>{boutique.nom}</strong> !
               </p>
             </div>
           </div>
@@ -125,7 +125,7 @@ function ContenuAffiche() {
                 🎁 Pilote 100% Gratuit (30 jours) • Sans engagement
               </span>
               <h2 className="text-xl font-extrabold text-stone-900 mt-2">
-                Mémo Vendeuse — {boutique.nom}
+                Mémo Responsable — {boutique.nom}
               </h2>
             </div>
           </div>
@@ -160,10 +160,10 @@ function ContenuAffiche() {
                 🔗 <strong>Lien Bio / Story Insta :</strong> {urlVitrine}
               </p>
               <p>
-                ⚙️ <strong>Ton Espace Vendeuse (Ajout photo 15s) :</strong> {urlVitrine}/admin
+                ⚙️ <strong>Ton Espace Responsable (Ajout photo 10s) :</strong> {urlVitrine}/admin
               </p>
               <p>
-                🔑 <strong>Code secret vendeuse :</strong> <span className="font-mono bg-stone-800 px-2 py-0.5 rounded">{boutique.mot_de_passe_admin}</span>
+                🔑 <strong>Code secret Responsable :</strong> <span className="font-mono bg-stone-800 px-2 py-0.5 rounded">{boutique.mot_de_passe_admin}</span>
               </p>
             </div>
           </div>

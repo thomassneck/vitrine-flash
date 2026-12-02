@@ -248,7 +248,7 @@ function ContenuVitrine() {
             {boutique.nom}
           </h1>
           <p className="text-xs text-stone-500 mt-1">
-            Réservez gratuitement en 1 clic • Essayez et payez en boutique
+            Réservez gratuitement en 1 clic • Venez voir et payez en boutique
           </p>
         </div>
       </header>
@@ -440,7 +440,7 @@ function ContenuVitrine() {
             <div className="flex justify-between items-center border-b border-stone-100 pb-3">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600">
-                  Bloquer pour essayage
+                  Bloquer l'article
                 </span>
                 <h3 className="text-base font-bold text-stone-900">
                   {articleSelectionne.titre}
@@ -466,7 +466,7 @@ function ContenuVitrine() {
                   {articleSelectionne.taille} • {formaterPrix(articleSelectionne.prix)} €
                 </p>
                 <p className="text-stone-500">
-                  Mise de côté jusqu'à la fermeture ({boutique?.heure_fermeture_soir || "18h30"}).
+                  Mis de côté jusqu'à la fermeture ({boutique?.heure_fermeture_soir || "18h30"}).
                 </p>
               </div>
             </div>

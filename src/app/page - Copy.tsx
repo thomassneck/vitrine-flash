@@ -9,9 +9,9 @@ export const metadata: Metadata = {
     canonical: "https://proxi-saas.fr",
   },
   openGraph: {
-    title: "VitrineFlash | Digitalisez votre vitrine de magasin en 15 secondes",
+    title: "VitrineFlash | Faites vendre votre vitrine physique même rideau baissé",
     description:
-      "Transformez chaque regard sur votre vitrine ou votre Instagram en visite en boutique dès le lendemain. Sans carte bancaire, zéro commission.",
+      "Solution drive-to-store piéton pour boutiques de pièces uniques. Vos clients réservent en 1 clic sans carte bancaire et règlent en boutique. 0% de commission.",
     url: "https://proxi-saas.fr",
     siteName: "VitrineFlash",
     locale: "fr_FR",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VitrineFlash | Solution Drive-to-Store pour boutiques indépendantes",
+    title: "VitrineFlash | Faites vendre votre vitrine physique même rideau baissé",
     description:
-      "Permettez aux passants du soir de réserver vos pièces uniques 24h/24 sans paiement en ligne.",
+      "Solution drive-to-store piéton pour boutiques de pièces uniques. Vos clients réservent en 1 clic sans carte bancaire et règlent en boutique. 0% de commission.",
   },
 };
 
@@ -77,7 +77,7 @@ export default function HomePage() {
         name: "Que se passe-t-il si le client ne vient pas chercher la pièce ?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Chaque réservation comporte une heure limite (ex. le lendemain à 14h ou à la fermeture en fonction du paramétrage). Dès l'échéance dépassée, la modale de Bilan du soir vous permet de remettre toutes les pièces en vitrine en un seul clic.",
+          text: "Chaque réservation comporte une heure limite (ex. le lendemain à 14h ou à la fermeture en fonction du paramétrage). Dès l'échéance dépassée, la modale de Bilan du soir vous permet de remettre toutes les pièces en vitrine en un seul clic. De plus, vous pouvez black-lister les clients qui ne respectent pas les délais (nombre de no-show paramétrables).",
         },
       },
       {

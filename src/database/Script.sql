@@ -5,7 +5,7 @@ CREATE TABLE boutiques (
   nom TEXT NOT NULL,                   -- ex: 'Bisou Magique'
   telephone_pro TEXT NOT NULL,         -- ex: '+33612345678' (le 06 de Marion qui reçoit le SMS/WhatsApp)
   email TEXT,
-  mot_de_passe_admin TEXT NOT NULL,    -- Code simple ou hash pour l'accès vendeuse
+  mot_de_passe_admin TEXT NOT NULL,    -- Code simple ou hash pour l'accès Responsable
   max_articles_par_client INT DEFAULT 1,
   en_pause BOOLEAN DEFAULT false,
   message_pause TEXT DEFAULT 'La boutique est actuellement fermée pour congés. Les réservations sont temporairement suspendues.',

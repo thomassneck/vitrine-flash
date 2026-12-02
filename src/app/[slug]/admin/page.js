@@ -591,7 +591,7 @@ const chargerDonneesAdmin = async () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center text-stone-500 font-sans">
-        Chargement de l'espace vendeuse...
+        Chargement de l'espace Responsable...
       </div>
     );
   }
@@ -617,7 +617,7 @@ const chargerDonneesAdmin = async () => {
           {!modeOubli ? (
             <>
               <p className="text-xs text-stone-500 mb-5">
-                Entrez votre code vendeuse (votre téléphone s'en souviendra)
+                Entrez votre code Responsable (votre téléphone s'en souviendra)
               </p>
 
               <input
@@ -701,7 +701,7 @@ const chargerDonneesAdmin = async () => {
       <header className="bg-stone-900 text-white px-4 py-4 sticky top-0 z-10 flex justify-between items-center shadow-md">
         <div>
           <span className="text-[10px] uppercase tracking-wider text-amber-400 font-bold block">
-            Mode Vendeuse • En direct
+            Mode Responsable • En direct
           </span>
           <h1 className="text-lg font-bold">{boutique.nom}</h1>
         </div>
@@ -1443,7 +1443,7 @@ const chargerDonneesAdmin = async () => {
 
                   <div>
                     <label className="block text-xs font-bold text-stone-700 mb-1">
-                      🔑 Code secret vendeuse (Mot de passe Admin) :
+                      🔑 Code secret Responsable (Mot de passe Admin) :
                     </label>
 
                     <div className="flex items-center border border-stone-300 rounded-xl px-3.5 py-2 bg-white focus-within:ring-2 focus-within:ring-stone-900 focus-within:border-transparent">
