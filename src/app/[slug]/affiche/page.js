@@ -106,7 +106,7 @@ useEffect(() => {
             </div>
             <div>
               <span className="text-xs font-black bg-amber-300 text-stone-950 px-2 py-0.5 rounded-md">
-                3. RETIREZ/ESSAYEZ
+                3. VENEZ VOIR
               </span>
               <p className="text-xs text-stone-600 mt-1">
                 Il vous attend, mise de côté chez <strong>{boutique.nom}</strong> !
