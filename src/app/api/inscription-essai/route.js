@@ -151,7 +151,7 @@ export async function POST(request) {
               <li><strong>Boutique :</strong> ${nomPropre} (slug : <code>/${slugFinal}</code>)</li>
               <li><strong>Ville :</strong> ${ville || "Non précisée"}</li>
               <li><strong>E-mail :</strong> <a href="mailto:${emailPropre}">${emailPropre}</a></li>
-              <li><strong>Téléphone :</strong> <a href="tel:${telPropre}">${telPropre}</a></li>
+              <li><strong>Téléphone :</strong> <a href="tel:${telNettoye}">${telNettoye}</a></li>
               <li><strong>Code secret généré :</strong> ${codeAdmin}</li>
               <li><strong>Offre visée :</strong> ${offreChoisie || "Essai gratuit 30 jours"}</li>
             </ul>
