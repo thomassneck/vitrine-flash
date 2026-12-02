@@ -9,10 +9,15 @@ function ContenuAffiche() {
   const [boutique, setBoutique] = useState(null);
   const [urlVitrine, setUrlVitrine] = useState("");
 
-  useEffect(() => {
+useEffect(() => {
     if (!slug) return;
-    // Récupère l'URL actuelle (votre lien Vercel ou localhost)
-    const origin = window.location.origin;
+
+    // Force https://www.proxi-saas.fr en production, garde localhost en local
+    const isLocal =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    const origin = isLocal ? window.location.origin : "https://www.proxi-saas.fr";
+
     setUrlVitrine(`${origin}/${slug}`);
 
     async function chargerBoutique() {
