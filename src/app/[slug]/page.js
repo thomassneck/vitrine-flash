@@ -245,7 +245,6 @@ function ContenuVitrine() {
             ✨ Vitrine connectée 24/7
           </span>
           <h1 className="text-2xl font-bold text-stone-900 leading-tight">
-            {boutique.nom}
           </h1>
           <p className="text-xs text-stone-500 mt-1">
             Réservez gratuitement en 1 clic • Venez voir et payez en boutique
@@ -461,14 +460,23 @@ function ContenuVitrine() {
                 alt={articleSelectionne.titre}
                 className="w-12 h-14 object-cover rounded-xl shrink-0"
               />
-              <div className="text-xs">
-                <p className="font-bold text-stone-900">
-                  {articleSelectionne.taille} • {formaterPrix(articleSelectionne.prix)} €
-                </p>
-                <p className="text-stone-500">
-                  Mis de côté jusqu'à la fermeture ({boutique?.heure_fermeture_soir || "18h30"}).
-                </p>
-              </div>
+              
+            <div className="text-xs">
+              <p className="font-bold text-stone-900">
+                {articleSelectionne.taille} • {formaterPrix(articleSelectionne.prix)} €
+              </p>
+              <p className="text-stone-500">
+                Mis de côté jusqu'à{" "}
+                <strong className="text-stone-700">
+                  {calculerDelaiAffichage(
+                    new Date().toISOString(),
+                    boutique?.heure_fermeture_soir || "18h30",
+                    boutique?.jours_fermeture
+                  )}
+                </strong>
+                .
+              </p>
+            </div>
             </div>
 
             <div className="space-y-3">
