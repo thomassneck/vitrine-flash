@@ -52,7 +52,7 @@ export default function MentionsLegalesPage() {
           </h1>
           <p className="text-xs sm:text-sm text-zinc-400 mt-2">
             Dernière mise à jour : Novembre 2026 — Site édité sur{" "}
-            <span className="text-zinc-200 font-medium">https://proxi-saas.fr</span>
+            <span className="text-zinc-200 font-medium">https://www.proxi-saas.fr</span>
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export default function MentionsLegalesPage() {
               <p className="mb-3">
                 Conformément aux dispositions de l'article 6-III de la loi n° 2004-575 du 21 juin 2004
                 pour la Confiance dans l'Économie Numérique (LCEN), il est précisé aux utilisateurs du
-                site <strong className="text-white">proxi-saas.fr</strong> l'identité de l'éditeur :
+                site <strong className="text-white">www.proxi-saas.fr</strong> l'identité de l'éditeur :
               </p>
               <ul className="space-y-1.5 bg-black/40 border border-amber-400/30 rounded-2xl p-4 text-xs sm:text-sm">
                 <li>
@@ -252,7 +252,7 @@ export default function MentionsLegalesPage() {
 
           <div className="bg-zinc-900/60 border border-white/10 rounded-3xl p-6 sm:p-8 text-xs sm:text-sm leading-relaxed text-zinc-300 space-y-3">
             <p>
-              Le site <strong className="text-white">proxi-saas.fr</strong> et les pages vitrines associées n'utilisent{" "}
+              Le site <strong className="text-white">www.proxi-saas.fr</strong> et les pages vitrines associées n'utilisent{" "}
               <strong className="text-emerald-400">aucun cookie publicitaire, traceur marketing ou outil d'analyse tiers</strong>.
             </p>
             <p>
@@ -264,7 +264,7 @@ export default function MentionsLegalesPage() {
 
       {/* FOOTER */}
       <footer className="border-t border-white/5 py-10 text-center text-xs text-zinc-500 px-4">
-        <p>© 2026 VitrineFlash (proxi-saas.fr) — Tous droits réservés.</p>
+        <p>© 2026 VitrineFlash (www.proxi-saas.fr) — Tous droits réservés.</p>
       </footer>
     </div>
   );

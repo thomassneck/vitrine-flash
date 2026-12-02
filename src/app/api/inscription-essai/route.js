@@ -82,7 +82,7 @@ export async function POST(request) {
     }
 
     // 4. Construction des URLs de la boutique et du QR Code
-    const domaine = process.env.NEXT_PUBLIC_SITE_URL || "https://proxi-saas.fr";
+    const domaine = process.env.NEXT_PUBLIC_SITE_URL || "https://www.proxi-saas.fr";
     const urlVitrine = `${domaine}/${slugFinal}`;
     const urlAdmin = `${domaine}/${slugFinal}/admin`;
     const urlAffiche = `${domaine}/${slugFinal}/affiche`;

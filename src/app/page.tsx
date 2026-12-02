@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "Solution drive-to-store piéton pour boutiques de pièces uniques, prêt-à-porter et déco. Vos clients réservent en 1 clic sans carte bancaire et règlent en boutique. 0% de commission.",
   alternates: {
-    canonical: "https://proxi-saas.fr",
+    canonical: "https://www.proxi-saas.fr",
   },
   openGraph: {
     title: "VitrineFlash | Faites vendre votre vitrine physique même rideau baissé",
     description:
       "Solution drive-to-store piéton pour boutiques de pièces uniques. Vos clients réservent en 1 clic sans carte bancaire et règlent en boutique. 0% de commission.",
-    url: "https://proxi-saas.fr",
+    url: "https://www.proxi-saas.fr",
     siteName: "VitrineFlash",
     locale: "fr_FR",
     type: "website",
@@ -32,7 +32,7 @@ export default function HomePage() {
     name: "VitrineFlash",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web, iOS, Android",
-    url: "https://proxi-saas.fr",
+    url: "https://www.proxi-saas.fr",
     offers: [
       {
         "@type": "Offer",
